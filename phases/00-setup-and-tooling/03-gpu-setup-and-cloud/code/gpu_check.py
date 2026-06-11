@@ -45,7 +45,11 @@ def check_gpu():
     torch.cuda.synchronize()
     gpu_time = time.time() - start
     print(f"GPU matrix multiply ({size}x{size}): {gpu_time:.3f}s")
-    print(f"Speedup: {cpu_time / gpu_time:.0f}x")
+    speedup = cpu_time / gpu_time
+    print(f"Speedup: {speedup:.2f}x")
+    if speedup < 1:
+    	print("Note: GPU is slower than CPU for this benchmark on this machine.")
+    	print("This can happen with entry-level GPUs or when data transfer overhead is high.")
 
     vram_gb = props.total_memory / 1e9
     params_fp16 = vram_gb * 1e9 / 2
